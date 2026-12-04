@@ -45,6 +45,7 @@
     "effect": "^3.22.1",
     "hono": "^4.13.16",
     "@hono/node-server": "^1.19.18",
-    "postcss": "$postcss"
+    "postcss": "$postcss",
+    "mysql2": "^3.23.1"
   }
 }
