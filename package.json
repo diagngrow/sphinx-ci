@@ -12,7 +12,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.80.0",
+    "@anthropic-ai/sdk": "^0.91.1",
     "@auth/prisma-adapter": "^2.11.3",
     "@eslint/eslintrc": "^3.3.5",
     "@prisma/adapter-pg": "^7.5.0",
