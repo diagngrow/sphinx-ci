@@ -1,6 +1,7 @@
 import { createCipheriv, createDecipheriv, randomBytes } from "crypto";
 
 const ALGORITHM = "aes-256-gcm";
+const AUTH_TAG_LENGTH = 16; // bytes: full 128-bit GCM tag, never truncated
 
 function getEncryptionKey(): Buffer {
   const key = process.env.ENCRYPTION_KEY || process.env.AUTH_SECRET || "";
@@ -12,7 +13,9 @@ function getEncryptionKey(): Buffer {
 export function encrypt(text: string): string {
   const key = getEncryptionKey();
   const iv = randomBytes(12);
-  const cipher = createCipheriv(ALGORITHM, key, iv);
+  const cipher = createCipheriv(ALGORITHM, key, iv, {
+    authTagLength: AUTH_TAG_LENGTH,
+  });
 
   let encrypted = cipher.update(text, "utf8", "hex");
   encrypted += cipher.final("hex");
@@ -32,8 +35,13 @@ export function decrypt(encryptedText: string): string {
   const [ivHex, authTagHex, encrypted] = encryptedText.split(":");
 
   const iv = Buffer.from(ivHex, "hex");
-  const authTag = Buffer.from(authTagHex, "hex");
-  const decipher = createDecipheriv(ALGORITHM, key, iv);
+  const authTag = Buffer.from(authTagHex ?? "", "hex");
+  if (authTag.length !== AUTH_TAG_LENGTH) {
+    throw new Error("Invalid authentication tag length");
+  }
+  const decipher = createDecipheriv(ALGORITHM, key, iv, {
+    authTagLength: AUTH_TAG_LENGTH,
+  });
   decipher.setAuthTag(authTag);
 
   let decrypted = decipher.update(encrypted, "hex", "utf8");

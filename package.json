@@ -12,14 +12,14 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.80.0",
-    "@auth/prisma-adapter": "^2.11.1",
+    "@anthropic-ai/sdk": "^0.91.1",
+    "@auth/prisma-adapter": "^2.11.3",
     "@eslint/eslintrc": "^3.3.5",
     "@prisma/adapter-pg": "^7.5.0",
     "@prisma/client": "^7.5.0",
     "@upstash/redis": "^1.37.0",
-    "next": "^14.2.35",
-    "next-auth": "^5.0.0-beta.30",
+    "next": "^15.5.29",
+    "next-auth": "^5.0.0-beta.32",
     "pg": "^8.20.0",
     "prisma": "^7.5.0",
     "react": "^18.3.1",
@@ -35,9 +35,17 @@
     "dotenv": "^17.3.1",
     "eslint": "9.39.4",
     "eslint-config-next": "16.2.1",
-    "postcss": "^8.5.8",
+    "postcss": "^8.5.23",
     "tailwindcss": "^4.2.2",
     "typescript": "5.9.3",
     "vitest": "^4.1.1"
+  },
+  "overrides": {
+    "lodash": "^4.18.0",
+    "effect": "^3.22.1",
+    "hono": "^4.13.16",
+    "@hono/node-server": "^1.19.18",
+    "postcss": "$postcss",
+    "mysql2": "^3.23.1"
   }
 }
