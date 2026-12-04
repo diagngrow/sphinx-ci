@@ -41,4 +41,12 @@ describe("encryption", () => {
     const decrypted = decrypt(encrypted);
     expect(decrypted).toBe(longKey);
   });
+
+  it("rejects a truncated authentication tag", () => {
+    const encrypted = encrypt("sk-ant-secret");
+    const [iv, tag, data] = encrypted.split(":");
+    // Keep only the first 4 bytes of the 16-byte GCM tag
+    const truncated = `${iv}:${tag.slice(0, 8)}:${data}`;
+    expect(() => decrypt(truncated)).toThrow();
+  });
 });
